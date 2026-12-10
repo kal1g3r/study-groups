@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "study-groups": {
+      "command": ".venv/bin/python",
+      "args": ["-m", "src.mcp"]
+    }
+  }
+}
