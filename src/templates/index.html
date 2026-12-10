@@ -1,36 +1,140 @@
 <!doctype html>
-<html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Учебни групи</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script></head>
-<body><a class="skip" href="#main">Към съдържанието</a>
-<header><div class="shell bar"><a class="brand" href="/">Учебни групи<span aria-hidden="true">.</span></a>
-<button id="logout" class="quiet" hidden>Изход</button></div></header>
-<main id="main" class="shell" tabindex="-1">
-<p id="status" role="status" aria-live="polite">Зареждане…</p>
-<button id="retry" hidden>Опитай отново</button>
-<section id="auth" hidden><div class="intro"><p class="label">Студентска платформа</p><h1>Учете заедно<span>.</span></h1>
-<p>Открийте група по вашата дисциплина и планирайте следващата си учебна сесия.</p></div>
-<div class="panel login"><h2 id="authHeading">Вход</h2><form id="account">
-<label>Имейл<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
-<label>Парола<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
-<button id="submitAccount">Влез</button></form>
-<button id="switchAuth" class="link">Създай акаунт</button>
-{% if google_enabled %}<a class="secondary" href="/auth/google">Вход с Google</a>{% else %}<small>Входът с Google изисква конфигуриран OAuth клиент.</small>{% endif %}
-</div></section>
-<section id="workspace" hidden><div class="heading"><div><p class="label" id="who"></p><h1 id="pageTitle" tabindex="-1">Открий група</h1></div>
-<button id="create">+ Нова група</button></div>
-<nav aria-label="Раздели"><button data-tab="all">Всички групи</button><button data-tab="mine">Моите групи</button><button data-tab="sessions">Предстоящи сесии</button></nav>
-<section id="discovery"><div class="panel recommend"><h2>Какво искаш да учиш?</h2>
-<form id="recommend"><label for="goal">Препоръка по учебна цел</label><div class="inline"><input id="goal" name="goal" placeholder="Например: граници на функции" required maxlength="400">
-<button>Препоръчай група</button></div></form><p id="suggestion" role="status"></p></div>
-<label class="filter">Дисциплина<select id="courseFilter"><option value="">Всички дисциплини</option></select></label></section>
-<div id="items" class="cards"></div>
-{% if google_enabled %}<p><a href="/auth/google">Свържи Google с моя профил</a></p>{% endif %}</section>
-<dialog id="dialog" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2>
-<form id="editor"><div id="groupFields"><label>Име на групата<input name="title" maxlength="80"></label>
-<label>Дисциплина<select name="course_id" id="courseInput"></select></label>
-<label>Описание<textarea name="description" rows="3" maxlength="500"></textarea></label>
-<label class="check"><input name="is_open" type="checkbox" checked> Отворена за нови членове</label></div>
-<div id="meetingFields"><label>Тема на сесията<input name="topic" maxlength="120"></label>
-<label>Дата и час (местно време)<input name="starts_at" type="datetime-local"></label></div>
-<p id="dialogError" role="alert"></p><div class="inline"><button>Запази</button><button id="cancel" class="quiet" type="button">Отказ</button></div></form></dialog>
-</main></body></html>
+<html lang="bg">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Учебни групи</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Към съдържанието</a>
+    <header>
+      <div class="shell bar">
+        <a class="brand" href="/"
+          >Учебни групи<span aria-hidden="true">.</span></a
+        >
+        <button id="logout" class="quiet" hidden>Изход</button>
+      </div>
+    </header>
+    <main id="main" class="shell" tabindex="-1">
+      <p id="status" role="status" aria-live="polite">Зареждане…</p>
+      <button id="retry" hidden>Опитай отново</button>
+      <section id="auth" hidden>
+        <div class="intro">
+          <p class="label">Студентска платформа</p>
+          <h1>Учете заедно<span>.</span></h1>
+          <p>
+            Открийте група по вашата дисциплина и планирайте следващата си
+            учебна сесия.
+          </p>
+        </div>
+        <div class="panel login">
+          <h2 id="authHeading">Вход</h2>
+          <form id="account">
+            <label
+              >Имейл<input
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                maxlength="254"
+            /></label>
+            <label
+              >Парола<input
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+                maxlength="128"
+            /></label>
+            <button id="submitAccount">Влез</button>
+          </form>
+          <button id="switchAuth" class="link">Създай акаунт</button>
+          {% if google_enabled %}<a class="secondary" href="/auth/google"
+            >Вход с Google</a
+          >{% else %}<small
+            >Входът с Google изисква конфигуриран OAuth клиент.</small
+          >{% endif %}
+        </div>
+      </section>
+      <section id="workspace" hidden>
+        <div class="heading">
+          <div>
+            <p class="label" id="who"></p>
+            <h1 id="pageTitle" tabindex="-1">Открий група</h1>
+          </div>
+          <button id="create">+ Нова група</button>
+        </div>
+        <nav aria-label="Раздели">
+          <button data-tab="all">Всички групи</button
+          ><button data-tab="mine">Моите групи</button
+          ><button data-tab="sessions">Предстоящи сесии</button>
+        </nav>
+        <section id="discovery">
+          <div class="panel recommend">
+            <h2>Какво искаш да учиш?</h2>
+            <form id="recommend">
+              <label for="goal">Препоръка по учебна цел</label>
+              <div class="inline">
+                <input
+                  id="goal"
+                  name="goal"
+                  placeholder="Например: граници на функции"
+                  required
+                  maxlength="400"
+                />
+                <button>Препоръчай група</button>
+              </div>
+            </form>
+            <p id="suggestion" role="status"></p>
+          </div>
+          <label class="filter"
+            >Дисциплина<select id="courseFilter">
+              <option value="">Всички дисциплини</option>
+            </select></label
+          >
+        </section>
+        <div id="items" class="cards"></div>
+        {% if google_enabled %}
+        <p><a href="/auth/google">Свържи Google с моя профил</a></p>
+        {% endif %}
+      </section>
+      <dialog id="dialog" aria-labelledby="dialogTitle">
+        <h2 id="dialogTitle"></h2>
+        <form id="editor">
+          <div id="groupFields">
+            <label>Име на групата<input name="title" maxlength="80" /></label>
+            <label
+              >Дисциплина<select name="course_id" id="courseInput"></select
+            ></label>
+            <label
+              >Описание<textarea
+                name="description"
+                rows="3"
+                maxlength="500"
+              ></textarea>
+            </label>
+            <label class="check"
+              ><input name="is_open" type="checkbox" checked /> Отворена за нови
+              членове</label
+            >
+          </div>
+          <div id="meetingFields">
+            <label>Тема на сесията<input name="topic" maxlength="120" /></label>
+            <label
+              >Дата и час (местно време)<input
+                name="starts_at"
+                type="datetime-local"
+            /></label>
+          </div>
+          <p id="dialogError" role="alert"></p>
+          <div class="inline">
+            <button>Запази</button
+            ><button id="cancel" class="quiet" type="button">Отказ</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+  </body>
+</html>

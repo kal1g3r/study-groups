@@ -271,3 +271,26 @@ def test_protocol_and_seed(app):
         seed(c)
         seed(c)
         assert len(s.groups(c, "catalogue")) == 3
+
+
+def test_simultaneous_joins_create_one_membership(app, people):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    owner, member = people
+    gid = owner.post("/api/groups", json=GROUP).json["id"]
+    barrier = Barrier(2)
+    token = member.get_cookie("study_session").value
+
+    def attempt(_):
+        client = app.test_client(use_cookies=False)
+        barrier.wait(timeout=5)
+        return client.post(
+            f"/api/groups/{gid}/join",
+            json={},
+            headers={"Authorization": "Bearer " + token},
+        ).status_code
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert list(pool.map(attempt, range(2))) == [200, 200]
+    assert owner.get("/api/groups").json[0]["members"] == 2
