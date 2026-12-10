@@ -18,7 +18,7 @@ def create_app(options=None):
         DATABASE_URL=os.getenv("DATABASE_URL")
         or "sqlite:///" + str(ROOT / "instance" / "study.sqlite"),
         SECRET_KEY=os.getenv("SECRET_KEY"),
-        PUBLIC_ORIGIN=os.getenv("PUBLIC_ORIGIN", "").rstrip("/"),
+        PUBLIC_ORIGIN=(os.getenv("PUBLIC_ORIGIN") or os.getenv("RENDER_EXTERNAL_URL", "")).rstrip("/"),
         GOOGLE_CLIENT_ID=os.getenv("GOOGLE_CLIENT_ID"),
         GOOGLE_CLIENT_SECRET=os.getenv("GOOGLE_CLIENT_SECRET"),
         MAX_CONTENT_LENGTH=16_384,

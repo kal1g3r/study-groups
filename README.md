@@ -33,8 +33,11 @@ python -m flask --app src.web:create_app run --host 0.0.0.0 --port 8000
 
 ## Публична среда и външни услуги
 
-- В Neon създайте постоянна PostgreSQL база. В Render създайте Web Service от своето GitHub хранилище с runtime Docker. Задайте DATABASE_URL (например предоставения от Neon URL с изискване за SSL), SECRET_KEY и PUBLIC_ORIGIN (точен HTTPS адрес, без крайна наклонена черта). При стартиране се прилагат миграциите. Проверете /health. Демонстрационните групи са по избор и се добавят с python -m src.seed в среда, свързана със същата база.
-- Генерирайте SECRET_KEY с python -c "import secrets; print(secrets.token_hex(32))". Запазете стойността в настройките на услугата. Използвайте един ключ за всички работни процеси.
+[Стартирай в Render](https://render.com/deploy?repo=https://github.com/kal1g3r/study-groups)
+
+- В Neon отворете проекта study-groups и изберете Connect → neondb → Pooled connection. Копирайте целия PostgreSQL адрес със SSL директно в полето DATABASE_URL в Render. Този адрес съдържа парола.
+- Файлът render.yaml заявява безплатна Docker услуга във Франкфурт и генерира SECRET_KEY. Приложението използва RENDER_EXTERNAL_URL за публичния адрес. При собствен домейн задайте PUBLIC_ORIGIN с точния HTTPS адрес. Проверете /health за отговор с поле status и стойност ok.
+- При друг хостинг задайте DATABASE_URL, PUBLIC_ORIGIN и общ SECRET_KEY за всички процеси. За генериране на ключ използвайте `python -c "import secrets; print(secrets.token_hex(32))"`. При стартиране се прилагат само липсващите миграции.
 - В Google Cloud създайте OAuth клиент тип Web application и добавете точния адрес PUBLIC_ORIGIN/auth/google/callback в Authorized redirect URIs. Настройте GOOGLE_CLIENT_ID и GOOGLE_CLIENT_SECRET. При режим Testing добавете тестовите Google акаунти. При съществуващ локален профил първо влезте с паролата и натиснете „Свържи Google с моя профил“.
 - Задайте GEMINI_API_KEY за истинските препоръки. GEMINI_MODEL позволява да смените модела при различна наличност в акаунта. Текущата стойност по подразбиране е gemini-3.1-flash-lite. При липсващ ключ, изтекло време или грешен избор приложението използва описания в SPEC.md резервен вариант.
 - Празният .env.example е справочник. В Codespaces/Render добавете променливите в настройките на средата; при изпълнение от терминал ги експортирайте преди стартиране. Никога не качвайте реалните стойности.
