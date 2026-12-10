@@ -208,9 +208,22 @@ byId("create").onclick = () => openEditor("create");
 byId("courseFilter").onchange = draw;
 document.querySelectorAll("[data-tab]").forEach(
   (b) =>
-    (b.onclick = () => {
-      notice("");
+    (b.onclick = async () => {
       showTab(b.dataset.tab);
+      byId("items").replaceChildren(el("p", "Зареждане…"));
+      byId("suggestion").replaceChildren();
+      byId("retry").hidden = true;
+      notice("");
+      const request = refresh();
+      const pending = revision;
+      try {
+        await request;
+      } catch (error) {
+        if (pending !== revision) return;
+        byId("items").replaceChildren();
+        notice(error.message);
+        byId("retry").hidden = false;
+      }
     }),
 );
 byId("recommend").onsubmit = async (event) => {
