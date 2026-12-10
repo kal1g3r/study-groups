@@ -44,7 +44,7 @@ def create_app(options=None):
     migrate(engine)
     app.extensions["db"] = engine
     app.extensions["choose"] = gemini(
-        os.getenv("GEMINI_API_KEY"),
+        None if app.testing else os.getenv("GEMINI_API_KEY"),
         os.getenv("GEMINI_MODEL") or "gemini-3.1-flash-lite",
     )
     google = OAuth(app).register(

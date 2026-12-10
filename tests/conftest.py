@@ -23,6 +23,7 @@ def app(tmp_path):
     instance = create_app(
         {
             "TESTING": True,
+            "PUBLIC_ORIGIN": "",
             "DATABASE_URL": url,
             "SECRET_KEY": "unit-tests-only",
             "GOOGLE_CLIENT_ID": "",

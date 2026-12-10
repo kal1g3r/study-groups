@@ -5,6 +5,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 import requests
 
 LECTURES = json.loads(
@@ -88,9 +89,16 @@ def call_tool(name, args, request=requests.request):
     payload = (
         {k: v for k, v in args.items() if k != "group_id"} if method == "POST" else None
     )
+    base = (os.getenv("STUDY_API_URL") or "http://127.0.0.1:8000").rstrip("/")
+    url = urlsplit(base)
+    local_http = url.scheme == "http" and url.hostname in ("localhost", "127.0.0.1", "::1")
+    if not url.hostname or url.username or url.query or url.fragment or (
+        url.scheme != "https" and not local_http
+    ):
+        raise ValueError("За отдалечен MCP достъп използвайте HTTPS.")
     response = request(
         method,
-        (os.getenv("STUDY_API_URL") or "http://127.0.0.1:8000").rstrip("/") + path,
+        base + path,
         headers={"Authorization": "Bearer " + token},
         json=payload,
         timeout=12,
