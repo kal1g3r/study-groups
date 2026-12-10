@@ -1,0 +1,33 @@
+name: Study Groups
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: study
+          POSTGRES_DB: study_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: npm ci
+      - run: npm run coverage
+      - run: npm run coverage:services
+      - run: node mcp-server/check.mjs -- python -m src.mcp
+      - run: python -m pytest -q
+        env:
+          TEST_POSTGRES_URL: postgresql+psycopg://study@localhost:5432/study_test

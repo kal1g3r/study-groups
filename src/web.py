@@ -35,7 +35,7 @@ def create_app(options=None):
     engine = database(cfg['DATABASE_URL'])
     migrate(engine)
     app.extensions['db'] = engine
-    app.extensions['choose'] = gemini(os.getenv('GEMINI_API_KEY'),os.getenv('GEMINI_MODEL') or 'gemini-2.5-flash')
+    app.extensions['choose'] = gemini(os.getenv('GEMINI_API_KEY'),os.getenv('GEMINI_MODEL') or 'gemini-3.1-flash-lite')
     google = OAuth(app).register('google',client_id=cfg['GOOGLE_CLIENT_ID'],client_secret=cfg['GOOGLE_CLIENT_SECRET'],
         server_metadata_url='https://accounts.google.com/.well-known/openid-configuration',
         client_kwargs={'scope':'openid email','timeout':8})

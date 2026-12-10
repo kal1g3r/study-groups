@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+instance
+node_modules
+tests
+docs
+.coverage*
+.browser-coverage.json
+**/__pycache__
