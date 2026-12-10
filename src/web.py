@@ -135,6 +135,8 @@ def create_app(options=None):
         try:
             claims = google.authorize_access_token()['userinfo']
             with engine.begin() as c:
+                if c.dialect.name=='sqlite':
+                    c.exec_driver_sql('BEGIN IMMEDIATE')
                 current=svc.identity(c,token())
                 uid=svc.google_user(c,claims,current['id'] if current else None)
                 return set_login(c,uid,redirect('/'))

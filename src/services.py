@@ -56,14 +56,13 @@ def google_user(c, claims, current=None):
     uid = uuid4().hex
     run(c, '''INSERT INTO users (id,email,google_sub) VALUES (:id,:email,:sub)
       ON CONFLICT DO NOTHING''', id=uid, email=email, sub=sub)
-    row = run(c, 'SELECT * FROM users WHERE email=:email', email=email).mappings().one()
+    lock = ' FOR UPDATE' if c.dialect.name == 'postgresql' else ''
+    row = run(c, 'SELECT * FROM users WHERE email=:email' + lock, email=email).mappings().one()
     if row['google_sub'] == sub:
         return row['id']
     if row['google_sub'] or row['id'] != current:
         raise Problem(409, 'Влезте с паролата си, след което изберете „Свържи Google“.')
-    changed = run(c, 'UPDATE users SET google_sub=:sub WHERE id=:id AND google_sub IS NULL', sub=sub, id=current)
-    if changed.rowcount != 1:
-        raise Problem(409, 'Опитайте да влезете отново.')
+    run(c, 'UPDATE users SET google_sub=:sub WHERE id=:id', sub=sub, id=current)
     return current
 
 def digest(token):

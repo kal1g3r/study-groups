@@ -27,26 +27,36 @@
   {
     "number": 6,
     "title": "What the agent built, part 2",
-    "topics": "Components, state, SSR/CSR, containers, CI, environments"
+    "topics": "Components, state, data fetching, SSR/CSR"
   },
   {
     "number": 7,
-    "title": "Evaluating output",
-    "topics": "Non-determinism, false positives, when to trust it"
+    "title": "Identity and delivery",
+    "topics": "Sessions, authorization, OAuth and deployment"
   },
   {
     "number": 8,
-    "title": "Testing and security of generated code",
-    "topics": "Plus the classic attacks: CSRF, injection, DDoS"
+    "title": "Design patterns for the web",
+    "topics": "Middleware, adapters, caching and retries"
   },
   {
     "number": 9,
-    "title": "Working in someone else's codebase",
-    "topics": "Mapping it, constraints, extending it"
+    "title": "Evaluating output",
+    "topics": "Non-determinism, false positives and trust"
   },
   {
     "number": 10,
+    "title": "Testing and security of generated code",
+    "topics": "Tests, CSRF, injection and dependencies"
+  },
+  {
+    "number": 11,
+    "title": "Working in someone else’s codebase",
+    "topics": "Mapping the code, constraints and extensions"
+  },
+  {
+    "number": 12,
     "title": "Inference economics and project defenses",
-    "topics": "What running a model costs, and presenting your project"
+    "topics": "Model costs and presenting a project"
   }
 ]
