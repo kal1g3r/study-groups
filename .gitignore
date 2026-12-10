@@ -1,0 +1,8 @@
+.venv/
+.env
+instance/
+*.sqlite*
+__pycache__/
+.coverage*
+.pytest_cache/
+node_modules/
