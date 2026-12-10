@@ -79,7 +79,7 @@ def test_browser_journey(criterion, app):
             owner.get_by_role("button", name="Нова група").click()
             owner.get_by_role("button", name="Отказ").click()
             capture()
-            student.reload()
+            student.get_by_role("button", name="Всички групи").click()
             expect(student.get_by_role("heading", name="Limits")).to_be_visible()
             for width in [380, 768, 1280]:
                 student.set_viewport_size(dict(width=width, height=850))
