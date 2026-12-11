@@ -54,3 +54,16 @@ def test_render_origin_and_secure_session(monkeypatch, tmp_path):
     assert response.status_code == 200
     assert "Secure" in response.headers["Set-Cookie"]
     assert app.config["PUBLIC_ORIGIN"] == origin
+
+
+def test_google_credentials_with_pasted_line_endings(monkeypatch, tmp_path):
+    monkeypatch.setenv("GOOGLE_CLIENT_ID", "client.apps.googleusercontent.com\n")
+    monkeypatch.setenv("GOOGLE_CLIENT_SECRET", "test-secret\r\n")
+    app = create_app({
+        "TESTING": True,
+        "DATABASE_URL": "sqlite:///" + str(tmp_path / "oauth"),
+        "SECRET_KEY": "test-key",
+    })
+    google = app.extensions["google_provider"]
+    assert google.client_id == "client.apps.googleusercontent.com"
+    assert google.client_secret == "test-secret"
