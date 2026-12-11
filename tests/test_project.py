@@ -214,6 +214,26 @@ def test_provider_failures_are_safe(criterion, app, people, monkeypatch):
     assert provider.call_args.kwargs["timeout"] == (2, 6)
 
 
+@ac("AC-7")
+@pytest.mark.parametrize("wait,expected_calls", [("1", 2), ("30", 1)])
+def test_retry_temporary_unavailability(criterion, monkeypatch, wait, expected_calls):
+    unavailable = requests.Response()
+    unavailable.status_code = 503
+    unavailable.headers["Retry-After"] = wait
+    ok = Mock(status_code=200)
+    ok.json.return_value = {"candidates": [{"content": {"parts": [{"text": '{"id":"g"}'}]}}]}
+    provider = Mock(side_effect=[unavailable, ok])
+    monkeypatch.setattr(requests, "post", provider)
+    monkeypatch.setattr("src.recommend.time.sleep", lambda _: None)
+    choose = gemini("fake", "test")
+    if expected_calls == 2:
+        assert choose("граници", [{"id": "g"}]) == "g"
+    else:
+        with pytest.raises(requests.HTTPError):
+            choose("граници", [{"id": "g"}])
+    assert provider.call_count == expected_calls
+
+
 @ac("AC-8")
 def test_mcp_tools_use_the_same_real_session(criterion, app, people, monkeypatch):
     owner, member = people
