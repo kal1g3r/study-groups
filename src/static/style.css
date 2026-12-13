@@ -101,6 +101,9 @@ small,
   font-weight: bold;
   letter-spacing: 0.04em;
 }
+#who {
+  overflow-wrap: anywhere;
+}
 .panel,
 article,
 dialog {

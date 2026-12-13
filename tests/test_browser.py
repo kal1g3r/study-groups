@@ -42,9 +42,11 @@ def test_browser_journey(criterion, app):
                         if x["url"].endswith("/static/app.js")
                     )
 
+            # A long, unbroken address used to widen the mobile catalogue.
+            student_email = "student12345678901234567890123456789012345@browser.test"
             for page, email in [
                 (owner, "owner@browser.test"),
-                (student, "student@browser.test"),
+                (student, student_email),
             ]:
                 page.goto(base)
                 expect(page.get_by_role("heading", name="Вход")).to_be_visible()
@@ -53,6 +55,7 @@ def test_browser_journey(criterion, app):
                 page.get_by_label("Парола").fill("browser test password")
                 page.get_by_role("button", name="Регистрирай се").click()
                 expect(page.locator("#pageTitle")).to_have_text("Открий група")
+                expect(page.locator("#who")).to_have_text(email)
                 expect(page.locator("#items")).to_contain_text("Няма групи")
             # Complete the create-and-schedule flow using a keyboard.
             owner.get_by_role("button", name="Нова група").focus()
@@ -83,9 +86,15 @@ def test_browser_journey(criterion, app):
             expect(student.get_by_role("heading", name="Limits")).to_be_visible()
             for width in [380, 768, 1280]:
                 student.set_viewport_size(dict(width=width, height=850))
-                assert student.evaluate(
-                    "document.documentElement.scrollWidth <= innerWidth"
-                )
+                assert student.evaluate("document.documentElement.scrollWidth") <= width
+            student.context.set_offline(True)
+            student.get_by_role("button", name="Всички групи").click()
+            expect(student.locator("#status")).to_contain_text("Връзката прекъсна")
+            expect(student.locator("#items")).to_be_empty()
+            student.context.set_offline(False)
+            student.get_by_role("button", name="Опитай отново").click()
+            expect(student.get_by_role("heading", name="Limits")).to_be_visible()
+            expect(student.locator("#retry")).to_be_hidden()
             student.get_by_role("button", name="Моите групи").click()
             expect(student.locator("#items")).to_contain_text("Все още не членуваш")
             student.get_by_role("button", name="Предстоящи сесии").click()
@@ -109,7 +118,7 @@ def test_browser_journey(criterion, app):
             capture()
             student.get_by_role("button", name="Изход").click()
             expect(student.get_by_role("heading", name="Вход")).to_be_visible()
-            student.get_by_label("Имейл").fill("student@browser.test")
+            student.get_by_label("Имейл").fill(student_email)
             student.get_by_label("Парола").fill("wrong password")
             student.get_by_role("button", name="Влез", exact=True).click()
             expect(student.locator("#status")).to_contain_text("Невалиден")

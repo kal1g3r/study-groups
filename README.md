@@ -45,7 +45,6 @@ python -m flask --app src.web:create_app run --host 0.0.0.0 --port 8000
 - В Google Cloud създайте OAuth клиент тип Web application и добавете точния адрес PUBLIC_ORIGIN/auth/google/callback в Authorized redirect URIs. Настройте GOOGLE_CLIENT_ID и GOOGLE_CLIENT_SECRET. При режим Testing добавете тестовите Google акаунти. При съществуващ локален профил първо влезте с паролата и натиснете „Свържи Google с моя профил“.
 - Задайте GEMINI_API_KEY за истинските препоръки. GEMINI_MODEL позволява да смените модела при различна наличност в акаунта. Текущата стойност по подразбиране е gemini-3.1-flash-lite. При липсващ ключ, изтекло време или грешен избор приложението използва описания в SPEC.md резервен вариант.
 - Имената на променливите са в `.env.example`. В Render и Codespaces стойностите се задават в настройките на средата. При локално стартиране ги експортирайте в терминала. Ключовете и паролите остават извън Git.
-- След успешна публична проверка запишете действителния HTTPS адрес в course.json → liveUrl. Пуснете node checks/ex4.mjs и сравнете с READINESS.md.
 
 ## MCP
 
