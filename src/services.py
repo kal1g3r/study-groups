@@ -137,7 +137,7 @@ def courses(c):
 def groups(c, user):
     return rows(
         c,
-        """SELECT g.*, courses.title AS course,
+        """SELECT g.id, g.owner_id, g.course_id, g.title, g.description, g.is_open, courses.title AS course,
         (SELECT COUNT(*) FROM memberships a WHERE a.group_id=g.id) AS members,
         CASE WHEN m.user_id IS NULL THEN 0 ELSE 1 END AS joined
         FROM study_groups g JOIN courses ON courses.id=g.course_id
@@ -164,7 +164,7 @@ def create_group(c, user, data):
     gid = uuid4().hex
     run(
         c,
-        "INSERT INTO study_groups VALUES (:id,:u,:course,:title,:description,:opened)",
+        "INSERT INTO study_groups (id,owner_id,course_id,title,description,is_open) VALUES (:id,:u,:course,:title,:description,:opened)",
         id=gid,
         u=user,
         **params,
