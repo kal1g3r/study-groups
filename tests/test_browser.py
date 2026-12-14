@@ -102,6 +102,35 @@ def test_browser_journey(criterion, app):
             student.get_by_role("button", name="Всички групи").click()
             student.locator("#courseFilter").select_option("web")
             student.locator("#courseFilter").select_option("")
+            # AC-9: keep long recommendations inside the viewport. Invalidate
+            # both a visible suggestion and a late answer after editing the goal.
+            goal = student.locator("#goal")
+            suggest = student.get_by_role("button", name="Препоръчай група")
+            output = student.locator("#suggestion")
+            endpoint = "**/api/recommendations"
+            response = {"source": "model", "group": {
+                "id": "a" * 32, "title": "М" * 80, "course": "Висша математика",
+            }}
+            student.route(endpoint, lambda route: route.fulfill(json=response))
+            goal.fill("Матрици")
+            suggest.click()
+            expect(output.locator("button")).to_be_visible()
+            for width in [380, 768, 1280]:
+                student.set_viewport_size(dict(width=width, height=850))
+                assert student.evaluate("document.documentElement.scrollWidth") <= width
+            goal.fill("Физика")
+            expect(output).to_be_empty()
+            student.unroute(endpoint)
+            pending = []
+            student.route(endpoint, lambda route: pending.append(route))
+            with student.expect_request(endpoint):
+                suggest.click()
+            expect(output).to_contain_text("Търся")
+            goal.fill("Алгебра")
+            pending[0].fulfill(json=response)
+            expect(suggest).to_be_enabled()
+            expect(output).to_be_empty()
+            student.unroute(endpoint)
             student.locator("#goal").fill("Limits")
             student.get_by_role("button", name="Препоръчай група").click()
             expect(student.locator("#suggestion")).to_contain_text(
