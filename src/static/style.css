@@ -215,6 +215,7 @@ nav [aria-current="page"] {
   display: none;
 }
 .recommend p {
+  overflow-wrap: anywhere;
   margin: var(--m) 0 0;
 }
 .filter {

@@ -226,7 +226,15 @@ document.querySelectorAll("[data-tab]").forEach(
       }
     }),
 );
+let goalRevision = 0;
+byId("goal").oninput = () => {
+  goalRevision++;
+  byId("suggestion").replaceChildren();
+};
 byId("recommend").onsubmit = async (event) => {
+  const submittedGoal = goalRevision;
+  const submittedView = revision;
+  const isCurrent = () => submittedGoal === goalRevision && submittedView === revision;
   event.preventDefault();
   const output = byId("suggestion");
   const button = event.submitter;
@@ -236,6 +244,7 @@ byId("recommend").onsubmit = async (event) => {
     const result = await api("recommendations", "POST", {
       goal: byId("goal").value,
     });
+    if (!isCurrent()) return;
     const message =
       result.source === "fallback"
         ? "Моделът е недостъпен или върна невалиден избор. Използвано е търсене по ключови думи. "
@@ -259,7 +268,7 @@ byId("recommend").onsubmit = async (event) => {
         ),
       );
   } catch (e) {
-    output.textContent = e.message;
+    if (isCurrent()) output.textContent = e.message;
   } finally {
     button.disabled = false;
   }
